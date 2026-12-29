@@ -1,0 +1,10 @@
+        # STRATÉGIE SIMPLE: Split points basés sur fréquences exactes (dynamique)
+        # Worker i: freq=i+1 (pour i < num_workers-1)
+        # Worker num_workers-1: freq ≥ num_workers
+        # Optimal pour distribution Zipf (90% des mots ont freq=1)
+        split_points = list(range(1, self.num_workers))
+
+        self.mr2_metrics['sampling_time'] = 0  # Pas d'échantillonnage
+        self.mr2_metrics['total_samples'] = 0
+        self.mr2_metrics['split_computation_time'] = time.time() - split_computation_start
+        self.mr2_metrics['num_split_points'] = len(split_points)

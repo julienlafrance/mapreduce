@@ -1,0 +1,5 @@
+host,cpu_cores,ram_gb
+node1.example.org,16,64
+node2.example.org,16,64
+node3.example.org,32,128
+node4.example.org,,

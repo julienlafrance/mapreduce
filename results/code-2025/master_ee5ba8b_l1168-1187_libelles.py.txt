@@ -1,0 +1,20 @@
+            # === AJOUT : Métriques MR2 (si exécuté) ===
+            if hasattr(self, 'mr2_metrics') and self.mr2_metrics:
+                f.write("\n---\n\n")
+                f.write("## 🔄 2ème MapReduce - Tri Distribué (TeraSort)\n\n")
+                f.write("### Métriques par Phase\n\n")
+                f.write("| Phase | Temps | Description |\n")
+                f.write("|-------|-------|-------------|\n")
+                f.write(f"| SAMPLE | {self.mr2_metrics['sampling_time']:.2f}s | Échantillonnage distribué 1% ({self.mr2_metrics['total_samples']:,} échantillons) |\n")
+                f.write(f"| SPLIT | {self.mr2_metrics['split_computation_time']:.2f}s | Calcul {self.mr2_metrics['num_split_points']} quantiles TeraSort |\n")
+                f.write(f"| DISTRIBUTE | {self.mr2_metrics.get('split_distribution_time', 0):.2f}s | Distribution split points aux workers |\n")
+                f.write(f"| SHUFFLE | {self.mr2_metrics.get('shuffle_time', 0):.2f}s | Redistribution P2P par plages de fréquence |\n")
+                f.write(f"| SORT | {self.mr2_metrics.get('sort_time', 0):.2f}s | Tri local (mémoire ou externe selon taille) |\n")
+                f.write(f"| SAVE | {self.mr2_metrics.get('save_time', 0):.2f}s | Sauvegarde /dev/shm (ramdisk) |\n")
+                f.write(f"| **TOTAL MR2** | **{self.mr2_metrics['total_time']:.2f}s** | - |\n\n")
+
+                f.write("### Résultats\n\n")
+                f.write(f"- **Fichiers générés:** {self.num_workers} fichiers triés\n")
+                f.write(f"- **Format:** `/dev/shm/sorted_part_{{0..{self.num_workers-1}}}.txt`\n")
+                f.write(f"- **Tri:** Fréquence DESC, puis alphabétique ASC\n")
+                f.write(f"- **Garantie TeraSort:** `max(part_i) < min(part_i+1)` (globalement trié)\n\n")

@@ -1,0 +1,9 @@
+[project]
+name = "mapreduce_rust"
+version = "0.1.0"
+description = "Counting phase of the MapReduce, in Rust (optional)"
+requires-python = ">=3.11"
+
+[build-system]
+requires = ["maturin>=1.7,<2"]
+build-backend = "maturin"

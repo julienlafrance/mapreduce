@@ -1,0 +1,13 @@
+            print(f"   Bornes Alpha: {preview}")
+
+        # --- Phase 3 : Distribution ---
+        print("\n📤 Phase 3 : Distribution configuration")
+        params_dist_start = time.time()
+        self.worker_manager.send_command_to_all(
+            f"SET_SORT_CONFIG|{seuil_bascule}|{H}|{','.join(map(str, freq_bornes))}|{','.join(alpha_bornes)}",
+            timeout=10)
+        self.worker_manager.send_command_to_all_and_collect("SET_SORT_MODE|highlow", timeout=120)
+        self.mr2_metrics['params_distribution_time'] = time.time() - params_dist_start
+        if self.verbosity >= 1:
+            print(f"   ✅ Configuration distribuée en {self.mr2_metrics['params_distribution_time']:.2f}s")
+

@@ -1,0 +1,8 @@
+                total_combine_time += combine_time
+
+                # Mémoire après ce fichier
+                mem_current = get_memory_usage_mb()
+                mem_delta = mem_current - mem_start
+                if mem_current > mem_peak:
+                    mem_peak = mem_current
+

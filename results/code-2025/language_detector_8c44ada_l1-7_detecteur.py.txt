@@ -1,0 +1,7 @@
+#!/usr/bin/env python3
+"""
+Language Detector - Utilise fast_langdetect (fast-langdetect)
+Détection de langue rapide basée sur fastText (C++ natif, pas de GIL)
+"""
+
+from fast_langdetect import detect as ftdetect

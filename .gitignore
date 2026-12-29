@@ -1,0 +1,15 @@
+# environments and caches
+.venv/
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+
+# build and run outputs
+rust/target/
+demo/corpus/
+output/
+
+# local settings of the distributed mode
+/config.ini
+/machines.csv
+*.duckdb

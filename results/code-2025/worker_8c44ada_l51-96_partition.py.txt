@@ -1,0 +1,46 @@
+def _partition_chunk_worker(args):
+    """
+    Worker pour partitionnement parallèle MR2.
+    VERSION FINALE V11 : Partitionnement strict.
+    - Condition > Seuil (Strict) : Si seuil=1, freq >= 2 va en HF.
+    - Utilise bisect pour l'Alpha (rapide).
+    - Sécurités critiques (freq > seuil, target < H).
+    """
+    items, seuil, H, freq_bornes, alpha_bornes, num_workers = args
+
+    partitions = {i: [] for i in range(num_workers)}
+    import bisect
+
+    has_freq_bornes = len(freq_bornes) > 0
+
+    for word, freq in items:
+        # 1. Zone HAUTE FRÉQUENCE (HF)
+        if freq > seuil:
+            target = len(freq_bornes) if has_freq_bornes else 0
+
+            if has_freq_bornes:
+                for i, borne in enumerate(freq_bornes):
+                    if freq >= borne:
+                        target = i
+                        break
+
+            # SÉCURITÉ : On ne dépasse jamais le nombre de workers alloués à HF
+            if target >= H:
+                target = H - 1
+
+        # 2. Zone BASSE FRÉQUENCE (Alpha)
+        else:
+            if not word:
+                continue
+
+            prefix = word[:2].lower()
+            offset = bisect.bisect_left(alpha_bornes, prefix)
+            target = H + offset
+
+        # SÉCURITÉ GLOBALE : On ne sort jamais du cluster
+        if target >= num_workers:
+            target = num_workers - 1
+
+        partitions[target].append((word, freq))
+
+    return partitions

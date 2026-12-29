@@ -1,0 +1,34 @@
+{
+  "eng": [
+    "the", "of", "and", "to", "in", "is", "that", "for", "it", "was", "on", "are", "as", "with", "his",
+    "they", "at", "be", "this", "from", "have", "or", "by", "one", "had", "not", "but", "what", "all",
+    "were", "when", "we", "there", "can", "an", "your", "which", "their", "said", "if", "do", "will",
+    "each", "about", "how", "up", "out", "them", "then", "she", "many", "some", "so", "these", "would",
+    "other", "into", "has", "more", "her", "two", "like", "him", "see", "time", "could", "no", "make",
+    "than", "first", "been", "its", "who", "now", "people", "my", "made", "over", "did", "down", "only",
+    "way", "find", "use", "may", "water", "long", "little", "very", "after", "words", "called", "just",
+    "where", "most", "know", "house", "world", "school", "father", "mother", "children", "should",
+    "never", "between", "country", "thought", "morning", "evening", "through", "language", "weather",
+    "question", "government", "everything", "something", "together", "beautiful", "information"
+  ],
+  "fra": [
+    "le", "de", "un", "être", "et", "à", "il", "avoir", "ne", "je", "son", "que", "se", "qui", "ce",
+    "dans", "en", "du", "elle", "au", "pour", "pas", "vous", "par", "sur", "faire", "plus", "dire", "me",
+    "on", "mon", "lui", "nous", "comme", "mais", "pouvoir", "avec", "tout", "y", "aller", "voir", "bien",
+    "où", "sans", "tu", "ou", "leur", "homme", "si", "deux", "mari", "moi", "vouloir", "te", "femme",
+    "venir", "quand", "grand", "celui", "notre", "devoir", "là", "jour", "prendre", "même", "votre",
+    "rien", "petit", "encore", "aussi", "quelque", "dont", "mer", "trouver", "donner", "temps", "ça",
+    "peu", "falloir", "sous", "parler", "alors", "main", "chose", "ton", "mettre", "vie", "savoir",
+    "yeux", "passer", "autre", "après", "regarder", "toujours", "puis", "jamais", "cela", "aimer", "non",
+    "heure", "croire", "cent", "monde", "enfant", "fois", "seul", "maison", "père", "mère", "français",
+    "élève", "forêt", "château", "hôpital", "lumière", "gouvernement", "aujourd'hui", "bibliothèque"
+  ],
+  "edge_cases": [
+    "cœur", "ŒUVRE", "3×4", "8÷2", "ÉCOLE", "ÀÉÎ", "ΟΔΥΣΣΕΥΣ", "Москва", "שלום", "سلام", "naïve-café",
+    "x_y"
+  ],
+  "syllables": [
+    "ba", "ce", "di", "fo", "gu", "la", "me", "ni", "po", "ru", "sa", "te", "vi", "zo", "lé", "crè",
+    "tran", "plu", "gri", "mon"
+  ]
+}

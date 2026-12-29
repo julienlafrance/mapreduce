@@ -1,0 +1,4 @@
+                f.write("|----------|--------|\n")
+                f.write(f"| Mode de détection | Dictionary (20 langues) |\n")
+                f.write(f"| Mots analysés | {self.mr3_language_stats.get('total_words', 0):,} |\n")
+                f.write(f"| Langues détectées | {self.mr3_language_stats.get('num_languages', 0)} |\n")

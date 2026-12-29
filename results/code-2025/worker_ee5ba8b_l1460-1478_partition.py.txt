@@ -1,0 +1,19 @@
+                self.shuffle_mode = "2nd_mr"
+
+                # Partitionner les données selon split_points
+                import bisect
+                partitions = defaultdict(list)
+
+                for word, count in self.reduced_data.items():
+                    # Binary search pour trouver le worker de destination
+                    # split_points = [1, 2, 3, 4, 5, 6, 7]
+                    # bisect_left donne:
+                    #   count=1 → 0 → worker 0
+                    #   count=2 → 1 → worker 1
+                    #   count=3 → 2 → worker 2
+                    #   ...
+                    #   count≥8 → 7 → worker 7
+                    target_worker = bisect.bisect_left(self.split_points, count)
+                    if target_worker >= self.num_workers:
+                        target_worker = self.num_workers - 1
+                    partitions[target_worker].append((word, count))

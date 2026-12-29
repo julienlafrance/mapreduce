@@ -1,0 +1,9 @@
+{
+  "cpu": "AMD EPYC 7B13 64-Core Processor",
+  "cpus": 8,
+  "load_before": 3.8564453125,
+  "python": "3.13.18",
+  "commit": "c119e6d82d7fad3b5bf7c653d01c633743482644",
+  "corpus": "corpus-8x50MB",
+  "corpus_bytes": 419436732
+}

@@ -1,0 +1,7 @@
+        # Résumé
+        mem_final = get_memory_usage_mb()
+
+        # Métriques mémoire (pour agrégation master)
+        self.metrics['memory_start_mb'] = mem_start
+        self.metrics['memory_peak_mb'] = mem_peak
+        self.metrics['memory_final_mb'] = mem_final

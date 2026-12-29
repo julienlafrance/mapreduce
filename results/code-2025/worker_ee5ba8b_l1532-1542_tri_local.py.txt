@@ -1,0 +1,11 @@
+                # 2. Exécuter le tri externe (Linux sort)
+                import subprocess
+                sort_cmd = [
+                    'sort',
+                    '-t', '\t',         # Délimiteur TAB
+                    '-k1,1nr',          # Colonne 1: count, numérique, reverse (DESC)
+                    '-k2,2',            # Colonne 2: word, alpha (ASC)
+                    '-o', sorted_path,  # Fichier de sortie
+                    unsorted_path       # Fichier d'entrée
+                ]
+                subprocess.run(sort_cmd, check=True)

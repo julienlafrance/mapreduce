@@ -1,0 +1,19 @@
+        elif command == "SET_SORT_MODE":
+            # Configure le mode de tri (uniform, thresholds, highlow, bucket)
+            # ET fait le partitionnement MAINTENANT (avant SHUFFLE_START)
+            try:
+                if len(parts) < 2:
+                    return "ERROR|SET_SORT_MODE requires mode parameter"
+
+                self.sort_mode = parts[1]
+                print(f"   ⚙️  Mode tri MR2 défini: {self.sort_mode}")
+
+                # Faire le partitionnement MAINTENANT (avant SHUFFLE_START)
+                # Ceci évite le timeout des sockets pendant le partitionnement
+                if self.reduced_data:
+                    self._partition_for_mr2()
+
+                return "SET_SORT_MODE_OK"
+            except Exception as e:
+                import traceback
+                traceback.print_exc()

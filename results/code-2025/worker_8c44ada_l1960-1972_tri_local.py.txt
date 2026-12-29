@@ -1,0 +1,13 @@
+                data_size = len(self.sort_received_data)
+                total_occurrences = sum(count for _, count in self.sort_received_data)
+                print(f"   🔤 SORT_REDUCE_SAVE: Tri mémoire de {data_size:,} paires ({total_occurrences:,} occurrences)...")
+                start_time = time.time()
+
+                # 1. TRI EN MÉMOIRE ULTRA-OPTIMISÉ avec Polars (Rust natif)
+                # Conversion → DataFrame → Tri multi-colonnes → Extraction
+                df = pl.DataFrame(self.sort_received_data, schema=["word", "count"])
+                df_sorted = df.sort(["count", "word"], descending=[True, False])
+                self.sorted_data = df_sorted.to_numpy().tolist()
+
+                sort_time = time.time() - start_time
+                data_size_mb = sum(len(w) + 8 for w, _ in self.sorted_data) / (1024 * 1024)  # estimation
