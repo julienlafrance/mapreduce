@@ -86,7 +86,8 @@ flowchart LR
 ## On several machines
 
 ```bash
-uv run mapreduce --hosts node1,node2,node3 --data-dir /shared/texts --output-dir /shared/results
+uv run mapreduce --hosts node1,node2,node3 \
+    --data-dir /shared/texts --output-dir /shared/results
 ```
 
 The master starts one worker per host over ssh. The machines need the project at the same path and a shared directory. An inventory can also choose lightly loaded machines (`--cluster`). Workers listen on the network without authentication, so use this only on a trusted network. [cluster.md](docs/cluster.md) gives the setup and the security limits.
